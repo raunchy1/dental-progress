@@ -51,7 +51,6 @@
       nome: document.getElementById("f-nome").value.trim(),
       telefono: document.getElementById("f-telefono").value.trim(),
       servizio: document.getElementById("f-servizio").value,
-      sede: document.getElementById("f-sede").value,
       messaggio: document.getElementById("f-messaggio").value.trim()
     };
   }
@@ -59,7 +58,7 @@
   function composeMessage(d) {
     var lines = [
       "Buongiorno, sono " + d.nome + ".",
-      "Vorrei prenotare: " + d.servizio + " (sede: " + d.sede + ").",
+      "Vorrei prenotare: " + d.servizio + " presso la clinica di Terralba.",
       "Il mio telefono: " + d.telefono + "."
     ];
     if (d.messaggio) lines.push("Messaggio: " + d.messaggio);
@@ -100,7 +99,7 @@
       e.preventDefault();
       var d = readForm();
       if (!validate(d)) return;
-      var subject = "Richiesta appuntamento — " + d.servizio + " (" + d.sede + ")";
+      var subject = "Richiesta appuntamento — " + d.servizio + " (Terralba)";
       var href = "mailto:" + CLINIC_EMAIL +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(composeMessage(d));
